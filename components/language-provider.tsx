@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Bi, Lang } from "@/lib/content";
+import { isolateLatin } from "@/lib/utils";
 
 type LanguageContextValue = {
   lang: Lang;
@@ -37,7 +38,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         lang,
         dir: lang === "ar" ? "rtl" : "ltr",
         toggle,
-        t: (text) => text[lang],
+        t: (text) => (lang === "ar" ? isolateLatin(text.ar) : text.en),
       }}
     >
       {children}

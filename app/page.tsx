@@ -25,7 +25,9 @@ export default function HomePage() {
 
             <h1 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-tight text-main sm:text-5xl lg:text-6xl">
               {t(home.titleStart)}
-              <span className="text-primary">{home.titleAccent}</span>
+              <span className="text-primary">
+                <bdi>{home.titleAccent}</bdi>
+              </span>
               {t(home.titleEnd)}
             </h1>
 

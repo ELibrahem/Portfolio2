@@ -39,7 +39,7 @@ export default function ProjectsPage() {
                         key={s}
                         className="rounded-md border border-border px-2.5 py-1 font-mono text-xs text-muted"
                       >
-                        {s}
+                        <bdi>{s}</bdi>
                       </span>
                     ))}
                   </div>

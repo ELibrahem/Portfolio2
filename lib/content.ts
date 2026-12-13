@@ -48,7 +48,7 @@ export const home = {
   eyebrow: { en: "Available for backend internships", ar: "متاح لتدريب في الخلفية" } as Bi,
   titleStart: { en: "Building backend systems the ", ar: "أبني أنظمة الخلفية بأسلوب " } as Bi,
   titleAccent: ".NET",
-  titleEnd: { en: " way.", ar: "." } as Bi,
+  titleEnd: { en: " way.", ar: "" } as Bi,
   lead: {
     en: "4th-year Software Engineering student from Damascus, Syria — specializing in C#, SQL Server, and 3-tier architecture, currently extending into ASP.NET Core & RESTful APIs.",
     ar: "طالب هندسة برمجيات في السنة الرابعة من دمشق، سوريا، متخصص في C# و SQL Server والعمارة ثلاثية الطبقات، ويتوسع حالياً نحو ASP.NET Core و RESTful APIs.",

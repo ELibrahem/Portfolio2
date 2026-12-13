@@ -44,7 +44,7 @@ export default function SkillsPage() {
                           : "border border-border bg-background text-main"
                       }`}
                     >
-                      {item}
+                      <bdi>{item}</bdi>
                     </span>
                   ))}
                 </div>

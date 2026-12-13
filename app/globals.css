@@ -46,8 +46,31 @@ body {
   font-family: var(--font-sans);
 }
 
+:root[lang="ar"] {
+  font-size: 15px;
+}
+
 :root[lang="ar"] body {
   font-family: var(--font-arabic), "Segoe UI", Tahoma, sans-serif;
+  line-height: 1.85;
+}
+
+:root[lang="ar"] * {
+  letter-spacing: normal;
+}
+
+:root[lang="ar"] h1,
+:root[lang="ar"] h2,
+:root[lang="ar"] h3 {
+  line-height: 1.4;
+}
+
+:root[lang="ar"] h1 {
+  zoom: 0.9;
+}
+
+:root[lang="ar"] h2 {
+  zoom: 0.92;
 }
 
 @media (prefers-reduced-motion: reduce) {
