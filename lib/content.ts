@@ -1,6 +1,25 @@
 export type Lang = "en" | "ar";
 export type Bi = { en: string; ar: string };
 
+const same = (text: string): Bi => ({ en: text, ar: text });
+
+export type Project = {
+  title: Bi;
+  stack: string[];
+  bullets: Bi[];
+  layers: { presentation: boolean; business: boolean; data: boolean };
+  image?: string;
+  github?: string;
+};
+
+export type Certificate = {
+  title: Bi;
+  issuer: string;
+  date: string;
+  image?: string;
+  url?: string;
+};
+
 export const site = {
   name: { en: "Ibrahem Slman", ar: "إبراهيم سلمان" } as Bi,
   fullName: "Ibrahem Mohammad Slman",
@@ -26,6 +45,7 @@ export const ui = {
   viewProjects: { en: "View projects", ar: "عرض المشاريع" } as Bi,
   getInTouch: { en: "Get in touch", ar: "تواصل معي" } as Bi,
   viewMyProjects: { en: "View my projects", ar: "اطّلع على مشاريعي" } as Bi,
+  viewOnGithub: { en: "View on GitHub", ar: "عرض على GitHub" } as Bi,
   email: { en: "Email", ar: "البريد الإلكتروني" } as Bi,
   completed: { en: "COMPLETED", ar: "مكتمل" } as Bi,
   availableBadge: { en: "Available for backend internships", ar: "متاح لتدريب في الخلفية" } as Bi,
@@ -50,8 +70,8 @@ export const home = {
   titleAccent: ".NET",
   titleEnd: { en: " way.", ar: "" } as Bi,
   lead: {
-    en: "4th-year Software Engineering student from Damascus, Syria — specializing in C#, SQL Server, and 3-tier architecture, currently extending into ASP.NET Core & RESTful APIs.",
-    ar: "طالب هندسة برمجيات في السنة الرابعة من دمشق، سوريا، متخصص في C# و SQL Server والعمارة ثلاثية الطبقات، ويتوسع حالياً نحو ASP.NET Core و RESTful APIs.",
+    en: "4th-year Software Engineering student from Damascus, Syria — building backend applications with C#, .NET, NestJS, and SQL databases, focused on reliable APIs and maintainable architectures.",
+    ar: "طالب هندسة برمجيات في السنة الرابعة من دمشق، سوريا — أبني تطبيقات الخلفية باستخدام C# و .NET و NestJS وقواعد بيانات SQL، مع تركيز على واجهات برمجية موثوقة وعمارة قابلة للصيانة.",
   } as Bi,
   layers: [
     {
@@ -90,8 +110,8 @@ export const home = {
       ar: "أنا طالب هندسة برمجيات ملتزم، وجدت نفسي في تطوير الخلفية، وتحديداً ضمن منظومة .NET. أحب الأنظمة المنظمة قبل أن تكون ذكية: فصل واضح بين الواجهة ومنطق العمل والوصول للبيانات، وعمليات CRUD متوقعة، وصلاحيات تقيّد فعلاً ما تدّعي تقييده.",
     },
     {
-      en: "Most of my recent work has been building real, multi-module systems in C# and SQL Server — from a full licensing department platform to a REST API from scratch — while I extend that foundation into ASP.NET Core to build for the web instead of just the desktop.",
-      ar: "معظم أعمالي الأخيرة كانت أنظمة حقيقية متعددة الوحدات بلغة C# و SQL Server، من منصة كاملة لقسم التراخيص إلى REST API من الصفر، وأنا أوسّع هذا الأساس الآن باستخدام ASP.NET Core لبناء تطبيقات للويب لا للسطح المكتبي فقط.",
+      en: "Most of my recent work has been building real, multi-module systems — from a full licensing department platform in C# and SQL Server, to a modular-monolith backend in NestJS and TypeScript for an event decoration platform. I also build RESTful APIs with ASP.NET Core.",
+      ar: "معظم أعمالي الأخيرة كانت أنظمة حقيقية متعددة الوحدات، من منصة كاملة لقسم التراخيص بلغة C# و SQL Server، إلى خلفية بأسلوب Modular Monolith باستخدام NestJS و TypeScript لمنصة تنسيق المناسبات. كما أبني RESTful APIs باستخدام ASP.NET Core.",
     },
     {
       en: "I'm currently looking for an internship where I can bring that foundation into a real codebase, learn from an experienced team, and start shipping production backend work.",
@@ -101,7 +121,7 @@ export const home = {
   facts: [
     { label: { en: "Location", ar: "الموقع" }, value: { en: "Damascus, Syria", ar: "دمشق، سوريا" } },
     { label: { en: "Role", ar: "الدور" }, value: { en: "Backend Developer", ar: "مطوّر خلفية" } },
-    { label: { en: "Ecosystem", ar: "المنظومة" }, value: { en: ".NET / C#", ar: ".NET / C#" } },
+    { label: { en: "Ecosystem", ar: "المنظومة" }, value: { en: ".NET / C# · NestJS", ar: ".NET / C# · NestJS" } },
     { label: { en: "Education", ar: "التعليم" }, value: { en: "B.Sc. Software Eng. — 2027", ar: "بكالوريوس هندسة برمجيات — 2027" } },
     { label: { en: "University", ar: "الجامعة" }, value: { en: "Yarmouk Private University", ar: "جامعة اليرموك الخاصة" } },
     { label: { en: "Languages", ar: "اللغات" }, value: { en: "Arabic · English", ar: "العربية · الإنجليزية" } },
@@ -118,19 +138,23 @@ export const skills = {
     ar: "مُجمّعة بالطريقة التي أفكر بها في النظام: ما يلمسه المستخدم، وما يتحكم بالسلوك، وما يخزّن الحقيقة.",
   } as Bi,
   groups: [
-    { title: { en: "Languages", ar: "اللغات" }, items: ["C#", "C++", "SQL"] },
+    { title: { en: "Languages", ar: "اللغات" }, items: ["C#", "TypeScript", "C++", "SQL"] },
     {
       title: { en: "Architecture & Design", ar: "العمارة والتصميم" },
-      items: ["OOP", "3-Tier Architecture", "SOLID", "Auth & Authorization", "Problem Solving"],
+      items: ["OOP", "3-Tier Architecture", "Modular Monolith", "SOLID", "Auth & Authorization", "Problem Solving"],
     },
-    { title: { en: "Databases", ar: "قواعد البيانات" }, items: ["Microsoft SQL Server", "Database Design"] },
+    { title: { en: "Databases", ar: "قواعد البيانات" }, items: ["Microsoft SQL Server", "PostgreSQL", "Database Design"] },
     {
       title: { en: "Backend Development", ar: "تطوير الخلفية" },
-      items: [".NET Framework", "WinForms", "ADO.NET", "RESTful APIs", "ASP.NET Core (basics)"],
+      items: [".NET Framework", "WinForms", "ASP.NET Core", "NestJS", "ADO.NET", "TypeORM", "RESTful APIs"],
     },
     {
       title: { en: "Tools & Method", ar: "الأدوات والمنهجية" },
-      items: ["Git / GitHub", "Debugging", "Swagger / API testing"],
+      items: ["Git / GitHub", "Debugging", "Swagger / OpenAPI", "Vitest"],
+    },
+    {
+      title: { en: "AI-Assisted Development", ar: "التطوير بمساعدة الذكاء الاصطناعي" },
+      items: ["Prompt Engineering", "AI Workflow Design", "Token Usage Awareness", "AI Output Evaluation"],
     },
     {
       title: { en: "Currently Learning", ar: "أتعلم حالياً" },
@@ -146,74 +170,105 @@ export const layerNames = {
   data: { en: "Data", ar: "البيانات" } as Bi,
 };
 
+const projectItems: Project[] = [
+  {
+    title: {
+      en: "Kashe-Kashe — Event Decoration Platform (Backend)",
+      ar: "Kashe-Kashe — منصة تنسيق المناسبات (الخلفية)",
+    },
+    stack: ["NestJS", "TypeScript", "TypeORM", "PostgreSQL"],
+    bullets: [
+      {
+        en: "Designed and developed the complete backend architecture using a Modular Monolith approach.",
+        ar: "صممت وطوّرت بنية الخلفية كاملة باستخدام أسلوب Modular Monolith.",
+      },
+      {
+        en: "Implemented authentication, email verification, and role-based access control (RBAC).",
+        ar: "نفّذت المصادقة والتحقق من البريد الإلكتروني والتحكم بالصلاحيات حسب الدور (RBAC).",
+      },
+      {
+        en: "Developed core business workflows, including products, cart, checkout, orders, and payments.",
+        ar: "طوّرت سير العمل الأساسي، ويشمل المنتجات والسلة والدفع والطلبات والمدفوعات.",
+      },
+      {
+        en: "Applied database transactions, idempotency, and automated testing to improve data integrity and reliability.",
+        ar: "طبّقت معاملات قاعدة البيانات وIdempotency واختبارات آلية لتحسين سلامة البيانات وموثوقيتها.",
+      },
+      {
+        en: "Integrated the backend with the frontend and delivered the completed project.",
+        ar: "ربطت الخلفية بالواجهة الأمامية وسلّمت المشروع مكتملاً.",
+      },
+    ],
+    layers: { presentation: false, business: true, data: true },
+    github: "https://github.com/ELibrahem/Kashe-Kashe-project-",
+  },
+  {
+    title: {
+      en: "Driver & Vehicle Licensing Department (DVLD) System",
+      ar: "نظام إدارة رخص السائقين والمركبات (DVLD)",
+    },
+    stack: ["C#", ".NET", "Windows Forms", "MS SQL Server", "ADO.NET"],
+    bullets: [
+      {
+        en: "Developed a multi-module system for managing driver and vehicle licensing operations.",
+        ar: "طوّرت نظاماً متعدد الوحدات لإدارة عمليات ترخيص السائقين والمركبات.",
+      },
+      {
+        en: "Implemented authentication, user management, and role-based permissions.",
+        ar: "نفّذت المصادقة وإدارة المستخدمين والصلاحيات حسب الدور.",
+      },
+      {
+        en: "Built workflows for license issuance, renewal, replacement, and examinations using a 3-Tier Architecture.",
+        ar: "بنيت سير العمل لإصدار الرخص وتجديدها واستبدالها والامتحانات، باستخدام العمارة ثلاثية الطبقات.",
+      },
+    ],
+    layers: { presentation: true, business: true, data: true },
+    image: "/projects/dvld.svg",
+    github: "https://github.com/ELibrahem/DVLD-",
+  },
+  {
+    title: { en: "Students Management Web API", ar: "واجهة برمجة لإدارة الطلاب" },
+    stack: ["C#", "ASP.NET Core", "RESTful APIs", "MS SQL Server", "ADO.NET"],
+    bullets: [
+      {
+        en: "Developed a RESTful API for managing student records and academic data.",
+        ar: "طوّرت واجهة RESTful API لإدارة سجلات الطلاب والبيانات الأكاديمية.",
+      },
+      {
+        en: "Implemented CRUD operations, database integration, and server-side validation.",
+        ar: "نفّذت عمليات CRUD وربط قاعدة البيانات والتحقق من البيانات من جهة الخادم.",
+      },
+    ],
+    layers: { presentation: false, business: true, data: true },
+    image: "/projects/students.svg",
+    github: "https://github.com/ELibrahem/API-Student-with-Database",
+  },
+  {
+    title: { en: "Contacts Management System", ar: "نظام إدارة جهات الاتصال" },
+    stack: ["C#", "ADO.NET", "SQL Server"],
+    bullets: [
+      {
+        en: "Developed a desktop application with full CRUD operations using a 3-Tier Architecture.",
+        ar: "طوّرت تطبيق سطح مكتب مع عمليات CRUD كاملة باستخدام العمارة ثلاثية الطبقات.",
+      },
+      {
+        en: "Implemented secure data validation and database management.",
+        ar: "نفّذت التحقق الآمن من البيانات وإدارة قاعدة البيانات.",
+      },
+    ],
+    layers: { presentation: true, business: true, data: true },
+    image: "/projects/contacts.svg",
+  },
+];
+
 export const projects = {
   kicker: { en: "Projects", ar: "المشاريع" } as Bi,
   title: { en: "Systems I've built.", ar: "أنظمة قمت ببنائها." } as Bi,
   lead: {
-    en: "Three projects, three different slices of the backend stack — desktop, API, and pure data. Diagrams are illustrative reconstructions of each system's flow, not live screenshots.",
-    ar: "ثلاثة مشاريع، وثلاث شرائح مختلفة من الخلفية: سطح مكتب، و API، وإدارة بيانات. الرسومات توضيحية لتدفق كل نظام، وليست لقطات حية.",
+    en: "Projects across the backend stack — APIs, desktop systems, and databases. Diagrams are illustrative reconstructions of each system's flow, not live screenshots.",
+    ar: "مشاريع متنوعة عبر منظومة الخلفية — واجهات برمجية، وأنظمة سطح مكتب، وقواعد بيانات. الرسومات توضيحية لتدفق كل نظام، وليست لقطات حية.",
   } as Bi,
-  items: [
-    {
-      title: {
-        en: "Driver & Vehicle Licensing Department (DVLD) System",
-        ar: "نظام إدارة رخص السائقين والمركبات (DVLD)",
-      } as Bi,
-      stack: ["C#", ".NET", "Windows Forms", "MS SQL Server", "ADO.NET"],
-      bullets: [
-        {
-          en: "Multi-module licensing management system covering issuance, renewal, replacement and examinations.",
-          ar: "نظام إدارة تراخيص متعدد الوحدات يغطي الإصدار والتجديد والاستبدال والامتحانات.",
-        },
-        {
-          en: "Secure user authentication with role-based authorization restricting sensitive operations.",
-          ar: "مصادقة آمنة للمستخدمين مع صلاحيات حسب الدور تقيّد العمليات الحساسة.",
-        },
-        {
-          en: "Database-driven modules with optimized CRUD built on 3-tier architecture for maintainability.",
-          ar: "وحدات مدعومة بقاعدة البيانات وعمليات CRUD محسّنة، مبنية على العمارة ثلاثية الطبقات لسهولة الصيانة.",
-        },
-      ] as Bi[],
-      layers: { presentation: true, business: true, data: true },
-      image: "/projects/dvld.svg",
-    },
-    {
-      title: { en: "Students Management Web API", ar: "واجهة برمجة لإدارة الطلاب" } as Bi,
-      stack: ["C#", "ASP.NET Core", "RESTful APIs", "MS SQL Server", "ADO.NET"],
-      bullets: [
-        {
-          en: "REST API built from scratch to manage student records and academic data.",
-          ar: "REST API بُني من الصفر لإدارة سجلات الطلاب والبيانات الأكاديمية.",
-        },
-        {
-          en: "Full HTTP verb coverage — GET, POST, PUT, DELETE — with clean, predictable endpoint routing.",
-          ar: "تغطية كاملة لأفعال HTTP (GET، POST، PUT، DELETE) مع مسارات واضحة ومتوقعة.",
-        },
-        {
-          en: "Server-side validation logic guarding data integrity against faulty entries.",
-          ar: "منطق تحقق من جهة الخادم يحمي سلامة البيانات من الإدخالات الخاطئة.",
-        },
-      ] as Bi[],
-      layers: { presentation: false, business: true, data: true },
-      image: "/projects/students.svg",
-    },
-    {
-      title: { en: "Contacts Management System", ar: "نظام إدارة جهات الاتصال" } as Bi,
-      stack: ["C#", "ADO.NET", "SQL Server"],
-      bullets: [
-        {
-          en: "Secure desktop application for managing system contacts end-to-end.",
-          ar: "تطبيق سطح مكتب آمن لإدارة جهات الاتصال من البداية للنهاية.",
-        },
-        {
-          en: "Full CRUD operations with 3-tier architecture and validated data input.",
-          ar: "عمليات CRUD كاملة مع عمارة ثلاثية الطبقات وإدخال بيانات مُتحقَّق منه.",
-        },
-      ] as Bi[],
-      layers: { presentation: true, business: true, data: true },
-      image: "/projects/contacts.svg",
-    },
-  ],
+  items: projectItems,
 };
 
 export const education = {
@@ -265,24 +320,59 @@ export const education = {
   ] as { name: Bi; level: number }[],
 };
 
+const advices = "ProgrammingAdvices";
+const advicesCert = (title: string, date: string, slug: string): Certificate => ({
+  title: same(title),
+  issuer: advices,
+  date,
+  image: `/certificates/${slug}.jpg`,
+  url: `/certificates/${slug}.pdf`,
+});
+
 export const certificates = {
   kicker: { en: "Certificates", ar: "الشهادات" } as Bi,
   title: { en: "Certificates & courses.", ar: "الشهادات والدورات." } as Bi,
   lead: {
-    en: "Courses and certifications I've completed will be displayed here.",
-    ar: "ستظهر هنا الدورات والشهادات التي أكملتها.",
+    en: "Courses and certifications I've completed.",
+    ar: "الدورات والشهادات التي أكملتها.",
   } as Bi,
+  featuredLabel: { en: "Featured — Back-End", ar: "مميزة — Back-End" } as Bi,
+  featuredBadge: { en: "Back-End", ar: "Back-End" } as Bi,
+  moreLabel: { en: "More certificates", ar: "شهادات أخرى" } as Bi,
   comingSoon: { en: "Coming soon", ar: "قريباً" } as Bi,
   slot: { en: "Certificate slot", ar: "مكان الشهادة" } as Bi,
   viewCertificate: { en: "View certificate", ar: "عرض الشهادة" } as Bi,
-  // Add entries here later: { title: { en, ar }, issuer, date, image?: "/certificates/x.png", url?: "https://..." }
-  items: [] as {
-    title: Bi;
-    issuer: string;
-    date: string;
-    image?: string;
-    url?: string;
-  }[],
+  featured: [
+    {
+      title: same("Back-End & Database Development"),
+      issuer: "Sanad Youth for Development",
+      date: "2026",
+      image: "/certificates/sanad-backend.jpg",
+      url: "/certificates/sanad-backend.jpg",
+    },
+  ] as Certificate[],
+  items: [
+    advicesCert("19 - Full Real Project - DVLD", "2026-07-28", "19-full-real-project"),
+    advicesCert("Introduction to RESTful API", "2026-06-30", "introduction-to-restful-api"),
+    advicesCert("18 - C# & Database Connectivity.", "2026-03-16", "18-c-database-connectivity"),
+    advicesCert("17 - Database - SQL ( Projects & Practice)", "2026-02-24", "17-database-sql-projects-practice"),
+    advicesCert("15 - Database Level 1 - SQL (Concepts and Practice)", "2026-02-10", "15-database-level-1-sql-concepts-and-practice"),
+    advicesCert("16 - OOP As It Should Be In C#", "2026-02-04", "16-oop-as-it-should-be-in-c"),
+    advicesCert("14 - C# - Level 1", "2026-01-18", "14-c-level-1"),
+    advicesCert("13 - Algorithms & Problem Solving Level 5", "2025-10-26", "13-algorithms-problem-solving-level-5"),
+    advicesCert("12 - Data Structures - Level1", "2025-10-12", "12-data-structures-level1"),
+    advicesCert("11 - OOP as it Should Be (Applications)", "2025-09-27", "11-oop-as-it-should-be-applications"),
+    advicesCert("10 - OOP as it Should Be (Concepts)", "2025-08-28", "10-oop-as-it-should-be-concepts"),
+    advicesCert("08 - Algorithms & Problem Solving Level 4", "2025-08-26", "08-algorithms-problem-solving-level-4"),
+    advicesCert("07 - Algorithms & Problem Solving Level 3", "2025-07-28", "algorithms-problem-solving-level-3"),
+    advicesCert("06 - Introduction to Programming Using C++ Level 2", "2025-05-05", "introduction-to-programming-using-c-level-2"),
+    advicesCert("09 - Foundations Level 2", "2025-04-26", "09-foundations-level-2"),
+    advicesCert("05 - Algorithms & Problem-Solving Level 2", "2025-03-03", "algorithms-problem-solving-level-2"),
+    advicesCert("02 - Algorithms & Problem-Solving Level 1", "2024-09-30", "algorithms-problem-solving-level-1"),
+    advicesCert("03 - Programming Using C++ - Level 1", "2024-09-30", "introduction-to-programming-using-c-level-1"),
+    advicesCert("01 - Programming Foundations - Level 1", "2024-07-17", "programming-foundations-level-1"),
+    advicesCert("04 - Algorithms & Problem-Solving Level 1 Solutions", "2024-07-10", "algorithms-problem-solving-level-1-solutions"),
+  ] as Certificate[],
 };
 
 export const contact = {
