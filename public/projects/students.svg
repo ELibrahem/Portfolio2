@@ -1,0 +1,40 @@
+﻿<svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="480" height="320" rx="12" fill="#12151f"/>
+          <!-- client -->
+          <rect x="24" y="40" width="110" height="60" rx="8" fill="#1a1f2e" stroke="#2a3145"/>
+          <text x="79" y="65" text-anchor="middle" fill="#eef0f6" font-family="IBM Plex Mono, monospace" font-size="11">Client</text>
+          <text x="79" y="82" text-anchor="middle" fill="#5f6a85" font-family="IBM Plex Mono, monospace" font-size="9">HTTP request</text>
+          <!-- api -->
+          <rect x="185" y="30" width="140" height="130" rx="8" fill="#1a1f2e" stroke="#45d6c4" stroke-opacity="0.4"/>
+          <text x="255" y="52" text-anchor="middle" fill="#45d6c4" font-family="IBM Plex Mono, monospace" font-size="11">StudentsController</text>
+          <g font-family="IBM Plex Mono, monospace" font-size="10">
+            <rect x="197" y="64" width="38" height="18" rx="4" fill="#45d6c4" opacity="0.18"/><text x="216" y="77" text-anchor="middle" fill="#45d6c4">GET</text>
+            <rect x="241" y="64" width="42" height="18" rx="4" fill="#8b7cff" opacity="0.18"/><text x="262" y="77" text-anchor="middle" fill="#8b7cff">POST</text>
+            <rect x="197" y="88" width="36" height="18" rx="4" fill="#ffb454" opacity="0.18"/><text x="215" y="101" text-anchor="middle" fill="#ffb454">PUT</text>
+            <rect x="239" y="88" width="46" height="18" rx="4" fill="#ff6b6b" opacity="0.18"/><text x="262" y="101" text-anchor="middle" fill="#ff6b6b">DELETE</text>
+            <text x="255" y="128" text-anchor="middle" fill="#5f6a85" font-size="9">validate â†’ map â†’ respond</text>
+          </g>
+          <!-- db -->
+          <g transform="translate(376,60)">
+            <ellipse cx="30" cy="6" rx="30" ry="9" fill="#ffb454" opacity="0.25"/>
+            <rect x="0" y="6" width="60" height="40" fill="#ffb454" opacity="0.12"/>
+            <ellipse cx="30" cy="46" rx="30" ry="9" fill="#ffb454" opacity="0.25"/>
+            <text x="30" y="65" text-anchor="middle" fill="#ffb454" font-family="IBM Plex Mono, monospace" font-size="9">SQL Server</text>
+          </g>
+          <!-- arrows -->
+          <path d="M134 70 H185" stroke="#5f6a85" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+          <path d="M325 95 H376" stroke="#5f6a85" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#5f6a85"/>
+            </marker>
+          </defs>
+          <!-- json snippet -->
+          <rect x="24" y="190" width="432" height="104" rx="8" fill="#0e1119" stroke="#2a3145"/>
+          <text x="38" y="212" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5f6a85">GET /api/students/1042 â†’ 200 OK</text>
+          <text x="38" y="232" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8b7cff">{</text>
+          <text x="50" y="250" font-family="IBM Plex Mono, monospace" font-size="10"><tspan fill="#45d6c4">"id"</tspan><tspan fill="#c7cce0">: 1042,</tspan></text>
+          <text x="50" y="268" font-family="IBM Plex Mono, monospace" font-size="10"><tspan fill="#45d6c4">"name"</tspan><tspan fill="#c7cce0">: "Sara Malas",</tspan></text>
+          <text x="50" y="286" font-family="IBM Plex Mono, monospace" font-size="10"><tspan fill="#45d6c4">"gpa"</tspan><tspan fill="#c7cce0">: 3.7</tspan></text>
+          <text x="38" y="300" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8b7cff">}</text>
+        </svg>

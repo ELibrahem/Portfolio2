@@ -1,0 +1,64 @@
+﻿<svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="480" height="320" rx="12" fill="#12151f"/>
+          <rect x="0" y="0" width="480" height="30" rx="12" fill="#1a1f2e"/>
+          <circle cx="18" cy="15" r="4" fill="#ff6b6b"/><circle cx="32" cy="15" r="4" fill="#ffb454"/><circle cx="46" cy="15" r="4" fill="#45d6c4"/>
+          <text x="240" y="19" text-anchor="middle" fill="#5f6a85" font-family="IBM Plex Mono, monospace" font-size="10">DVLD.exe â€” License Issuance</text>
+          <!-- sidebar -->
+          <rect x="0" y="30" width="110" height="290" fill="#161a26"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#96a0b8">
+            <rect x="10" y="46" width="90" height="24" rx="6" fill="#8b7cff" opacity="0.18"/>
+            <text x="20" y="62" fill="#8b7cff">Issue License</text>
+            <text x="20" y="94">Renewals</text>
+            <text x="20" y="126">Replacements</text>
+            <text x="20" y="158">Examinations</text>
+            <text x="20" y="190">Applicants</text>
+            <text x="20" y="222">Users</text>
+          </g>
+          <!-- form -->
+          <g font-family="IBM Plex Mono, monospace" font-size="10">
+            <text x="130" y="56" fill="#5f6a85">APPLICANT NAME</text>
+            <rect x="130" y="62" width="150" height="22" rx="5" fill="#1a1f2e" stroke="#2a3145"/>
+            <text x="138" y="77" fill="#eef0f6">Yousef Al-Ahmad</text>
+
+            <text x="290" y="56" fill="#5f6a85">LICENSE CLASS</text>
+            <rect x="290" y="62" width="150" height="22" rx="5" fill="#1a1f2e" stroke="#2a3145"/>
+            <text x="298" y="77" fill="#eef0f6">Private Vehicle</text>
+
+            <text x="130" y="100" fill="#5f6a85">STATUS</text>
+            <rect x="130" y="106" width="70" height="20" rx="10" fill="#45d6c4" opacity="0.18"/>
+            <text x="145" y="120" fill="#45d6c4">Active</text>
+
+            <rect x="330" y="102" width="110" height="26" rx="6" fill="#8b7cff"/>
+            <text x="345" y="119" fill="#0a0c12" font-weight="600">Issue License</text>
+          </g>
+          <!-- table -->
+          <g font-family="IBM Plex Mono, monospace" font-size="9.5">
+            <line x1="130" y1="146" x2="440" y2="146" stroke="#2a3145"/>
+            <text x="130" y="162" fill="#5f6a85">ID</text>
+            <text x="170" y="162" fill="#5f6a85">NAME</text>
+            <text x="300" y="162" fill="#5f6a85">CLASS</text>
+            <text x="390" y="162" fill="#5f6a85">STATUS</text>
+            <line x1="130" y1="170" x2="440" y2="170" stroke="#20263a"/>
+            <g class="row" style="animation:rowIn .5s ease forwards;opacity:0;animation-delay:.2s">
+              <text x="130" y="188" fill="#c7cce0">1042</text>
+              <text x="170" y="188" fill="#c7cce0">Yousef Al-Ahmad</text>
+              <text x="300" y="188" fill="#c7cce0">Private</text>
+              <text x="390" y="188" fill="#45d6c4">Active</text>
+            </g>
+            <line x1="130" y1="198" x2="440" y2="198" stroke="#20263a"/>
+            <g class="row" style="animation:rowIn .5s ease forwards;opacity:0;animation-delay:.4s">
+              <text x="130" y="216" fill="#c7cce0">1041</text>
+              <text x="170" y="216" fill="#c7cce0">Lina Hassan</text>
+              <text x="300" y="216" fill="#c7cce0">Motorcycle</text>
+              <text x="390" y="216" fill="#ffb454">Pending</text>
+            </g>
+            <line x1="130" y1="226" x2="440" y2="226" stroke="#20263a"/>
+            <g class="row" style="animation:rowIn .5s ease forwards;opacity:0;animation-delay:.6s">
+              <text x="130" y="244" fill="#c7cce0">1040</text>
+              <text x="170" y="244" fill="#c7cce0">Omar Rifai</text>
+              <text x="300" y="244" fill="#c7cce0">Private</text>
+              <text x="390" y="244" fill="#ff6b6b">Expired</text>
+            </g>
+          </g>
+          <style>@keyframes rowIn{to{opacity:1;}}</style>
+        </svg>

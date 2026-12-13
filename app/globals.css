@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f7f4;
+  --foreground: #181818;
+  --primary: #0f8f68;
+  --primary-hover: #0b7656;
+  --nav-background: #123b35;
+  --nav-text: #f4f7f5;
+  --nav-muted: #b8c8c2;
+  --nav-accent: #72c9a6;
+  --text-main: #181818;
+  --text-muted: #737373;
+  --text-light: #a1a1a1;
+  --border: #e5e5e1;
+  --surface: #ffffff;
+  --surface-muted: #eeeeea;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-nav: var(--nav-background);
+  --color-nav-text: var(--nav-text);
+  --color-nav-muted: var(--nav-muted);
+  --color-nav-accent: var(--nav-accent);
+  --color-main: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-light: var(--text-light);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --font-sans: var(--font-geist-sans), "Segoe UI", Tahoma, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+:root[lang="ar"] body {
+  font-family: var(--font-arabic), "Segoe UI", Tahoma, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

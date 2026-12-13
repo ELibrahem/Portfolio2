@@ -1,0 +1,38 @@
+﻿<svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="480" height="320" rx="12" fill="#12151f"/>
+          <rect x="0" y="0" width="480" height="30" rx="12" fill="#1a1f2e"/>
+          <circle cx="18" cy="15" r="4" fill="#ff6b6b"/><circle cx="32" cy="15" r="4" fill="#ffb454"/><circle cx="46" cy="15" r="4" fill="#45d6c4"/>
+          <text x="240" y="19" text-anchor="middle" fill="#5f6a85" font-family="IBM Plex Mono, monospace" font-size="10">ContactsManager â€” All Contacts</text>
+
+          <!-- list -->
+          <g font-family="IBM Plex Mono, monospace" font-size="10">
+            <rect x="24" y="46" width="260" height="34" rx="6" fill="#1a1f2e" stroke="#2a3145"/>
+            <circle cx="42" cy="63" r="10" fill="#8b7cff" opacity="0.25"/><text x="42" y="67" text-anchor="middle" fill="#8b7cff">RH</text>
+            <text x="60" y="60" fill="#eef0f6">Rami Haddad</text><text x="60" y="73" fill="#5f6a85" font-size="8.5">+963 988 xx xx xx</text>
+
+            <rect x="24" y="86" width="260" height="34" rx="6" fill="#1a1f2e" stroke="#2a3145"/>
+            <circle cx="42" cy="103" r="10" fill="#45d6c4" opacity="0.25"/><text x="42" y="107" text-anchor="middle" fill="#45d6c4">NK</text>
+            <text x="60" y="100" fill="#eef0f6">Nour Khalil</text><text x="60" y="113" fill="#5f6a85" font-size="8.5">nour.k@mail.com</text>
+
+            <rect x="24" y="126" width="260" height="34" rx="6" fill="#1a1f2e" stroke="#2a3145"/>
+            <circle cx="42" cy="143" r="10" fill="#ffb454" opacity="0.25"/><text x="42" y="147" text-anchor="middle" fill="#ffb454">TA</text>
+            <text x="60" y="140" fill="#eef0f6">Tarek Aziz</text><text x="60" y="153" fill="#5f6a85" font-size="8.5">Damascus, Syria</text>
+          </g>
+
+          <!-- edit panel -->
+          <g font-family="IBM Plex Mono, monospace" font-size="9.5">
+            <rect x="300" y="46" width="156" height="238" rx="8" fill="#161a26" stroke="#2a3145"/>
+            <text x="315" y="66" fill="#5f6a85">EDIT CONTACT</text>
+            <text x="315" y="90" fill="#5f6a85" font-size="8.5">FULL NAME</text>
+            <rect x="315" y="96" width="126" height="20" rx="4" fill="#1a1f2e" stroke="#2a3145"/>
+            <text x="322" y="110" fill="#eef0f6">Rami Haddad</text>
+            <text x="315" y="130" fill="#5f6a85" font-size="8.5">PHONE</text>
+            <rect x="315" y="136" width="126" height="20" rx="4" fill="#1a1f2e" stroke="#2a3145"/>
+            <text x="322" y="150" fill="#eef0f6">0988xxxxxx</text>
+            <text x="315" y="170" fill="#5f6a85" font-size="8.5">EMAIL</text>
+            <rect x="315" y="176" width="126" height="20" rx="4" fill="#1a1f2e" stroke="#2a3145"/>
+            <text x="322" y="190" fill="#eef0f6">rami@mail.com</text>
+            <rect x="315" y="240" width="126" height="24" rx="6" fill="#45d6c4"/>
+            <text x="378" y="257" text-anchor="middle" fill="#0a0c12" font-weight="600">Save changes</text>
+          </g>
+        </svg>
